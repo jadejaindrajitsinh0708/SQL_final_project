@@ -1,0 +1,856 @@
+Enter password: *****
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 16
+Server version: 26.10.0 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> DROP DATABASE IF EXISTS final;
+Query OK, 0 rows affected, 1 warning (0.026 sec)
+
+mysql> CREATE DATABASE final;
+Query OK, 1 row affected (0.057 sec)
+
+mysql> USE final;
+Database changed
+mysql>
+mysql>
+mysql>
+mysql> CREATE TABLE Students(
+    ->     StudentID INT AUTO_INCREMENT PRIMARY KEY,
+    ->     FirstName VARCHAR(30) NOT NULL,
+    ->     LastName VARCHAR(30) NOT NULL,
+    ->     Email VARCHAR(50) UNIQUE,
+    ->     BirthDate DATE,
+    ->     EnrollmentDate DATE
+    -> );
+Query OK, 0 rows affected (0.309 sec)
+
+mysql>
+mysql> INSERT INTO Students(FirstName, LastName, Email, BirthDate, EnrollmentDate)
+    -> VALUES
+    -> ('Virendra','Nakum','virendra@gmail.com','2004-05-12','2022-07-01'),
+    -> ('Bhavya','Sahetya','bhavya@gmail.com','2003-11-23','2022-07-01'),
+    -> ('Dev','Thakkar','dev@gmail.com','2004-02-08','2022-07-02'),
+    -> ('Indrajit','Jadeda','indrajit@gmail.com','2003-09-15','2022-07-02'),
+    -> ('Alice','Nakum','alice@gmail.com','2004-01-30','2022-07-03'),
+    -> ('Anjli','Mehta','anjli@gmail.com','2003-06-18','2022-07-03'),
+    -> ('Ketal','Visvakarma','ketal@gmail.com','2004-08-04','2023-07-01'),
+    -> ('Visvakarma','Gosie','visvakarma@gmail.com','2004-03-27','2023-07-01'),
+    -> ('Gaurav','Visvkarma','gaurav@gmail.com','2003-12-09','2023-07-02'),
+    -> ('Vatsal','Solanki','vatsal@gmail.com','2004-07-21','2023-07-02'),
+    -> ('Harsh','Patel','harsh@gmail.com','2005-01-14','2023-07-03'),
+    -> ('Nisha','Shah','nisha@gmail.com','2004-10-05','2023-07-03'),
+    -> ('Jay','Trivedi','jay@gmail.com','2005-04-19','2024-07-01'),
+    -> ('Komal','Desai','komal@gmail.com','2005-02-11','2024-07-01'),
+    -> ('Rutvik','Joshi','rutvik@gmail.com','2004-12-30','2024-07-02'),
+    -> ('Mansi','Parmar','mansi@gmail.com','2005-06-25','2024-07-02'),
+    -> ('Yash','Modi','yash@gmail.com','2005-09-02','2024-07-03'),
+    -> ('Krupa','Vyas','krupa@gmail.com','2005-03-16','2024-07-03'),
+    -> ('Tejas','Rana','tejas@gmail.com','2005-11-08','2024-07-04'),
+    -> ('Shruti','Bhatt','shruti@gmail.com','2005-08-22','2024-07-04');
+Query OK, 20 rows affected (0.051 sec)
+Records: 20  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql>
+mysql> CREATE TABLE Departments(
+    ->     DepartmentID INT AUTO_INCREMENT PRIMARY KEY,
+    ->     DepartmentName VARCHAR(30) NOT NULL);
+Query OK, 0 rows affected (0.159 sec)
+
+mysql>
+mysql> INSERT INTO Departments (DepartmentName)
+    -> VALUES
+    -> ('Computer Science'),
+    -> ('Electronics'),
+    -> ('Mechanical'),
+    -> ('Commerce'),
+    -> ('Mathematics');
+Query OK, 5 rows affected (0.033 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql>
+mysql>
+mysql> CREATE TABLE Courses (
+    ->     CourseID INT AUTO_INCREMENT PRIMARY KEY,
+    ->     CourseName VARCHAR(50) NOT NULL,
+    ->     DepartmentID INT,
+    ->     Credits INT,
+    ->     FOREIGN KEY (DepartmentID) REFERENCES Departments(DepartmentID));
+Query OK, 0 rows affected (0.299 sec)
+
+mysql>
+mysql> INSERT INTO Courses (CourseName, DepartmentID, Credits)
+    -> VALUES
+    -> ('Introduction to SQL',1,4),
+    -> ('Data Structures',1,4),
+    -> ('Advanced Database Systems',1,4),
+    -> ('Distributed Systems',1,4),
+    -> ('Machine Learning',1,4),
+    -> ('Compiler Design',1,4),
+    -> ('Cryptography and Security',1,3),
+    -> ('Cloud Computing',1,3),
+    -> ('VLSI Design',2,4),
+    -> ('Embedded Systems',2,4),
+    -> ('Digital Signal Processing',2,4),
+    -> ('Control Systems',2,3),
+    -> ('Fluid Dynamics',3,4),
+    -> ('Robotics and Automation',3,4),
+    -> ('Heat Transfer',3,3),
+    -> ('Financial Accounting',4,4),
+    -> ('Business Economics',4,3),
+    -> ('Real Analysis',5,4),
+    -> ('Numerical Methods',5,3),
+    -> ('Stochastic Processes',5,4);
+Query OK, 20 rows affected (0.042 sec)
+Records: 20  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql>
+mysql> CREATE TABLE Instructors(
+    ->     InstructorID INT AUTO_INCREMENT PRIMARY KEY,
+    ->     FirstName VARCHAR(30) NOT NULL,
+    ->     LastName VARCHAR(30) NOT NULL,
+    ->     Email VARCHAR(50) UNIQUE,
+    ->     DepartmentID INT,
+    ->     Salary DECIMAL(10,2),
+    ->     FOREIGN KEY (DepartmentID) REFERENCES Departments(DepartmentID) );
+Query OK, 0 rows affected (0.257 sec)
+
+mysql>
+mysql> INSERT INTO Instructors(FirstName, LastName, Email, DepartmentID, Salary)
+    -> VALUES
+    -> ('Virendra','Nakum','virendra.i@gmail.com',1,75000),
+    -> ('Bhavya','Sahetya','bhavya.i@gmail.com',1,82000),
+    -> ('Dev','Thakkar','dev.i@gmail.com',1,90000),
+    -> ('Indrajit','Jadeda','indrajit.i@gmail.com',1,78000),
+    -> ('Alice','Nakum','alice.i@gmail.com',2,70000),
+    -> ('Anjli','Mehta','anjli.i@gmail.com',2,72000),
+    -> ('Ketal','Visvakarma','ketal.i@gmail.com',2,68000),
+    -> ('Visvakarma','Gosie','visvakarma.i@gmail.com',2,71000),
+    -> ('Gaurav','Visvkarma','gaurav.i@gmail.com',3,65000),
+    -> ('Vatsal','Solanki','vatsal.i@gmail.com',3,69000),
+    -> ('Harsh','Patel','harsh.i@gmail.com',3,66000),
+    -> ('Nisha','Shah','nisha.i@gmail.com',3,67000),
+    -> ('Jay','Trivedi','jay.i@gmail.com',4,62000),
+    -> ('Komal','Desai','komal.i@gmail.com',4,64000),
+    -> ('Rutvik','Joshi','rutvik.i@gmail.com',4,63000),
+    -> ('Mansi','Parmar','mansi.i@gmail.com',4,61000),
+    -> ('Yash','Modi','yash.i@gmail.com',5,73000),
+    -> ('Krupa','Vyas','krupa.i@gmail.com',5,75000),
+    -> ('Tejas','Rana','tejas.i@gmail.com',5,70000),
+    -> ('Shruti','Bhatt','shruti.i@gmail.com',5,72000);
+Query OK, 20 rows affected (0.046 sec)
+Records: 20  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql>
+mysql>
+mysql> CREATE TABLE Enrollments (
+    ->     EnrollmentID INT AUTO_INCREMENT PRIMARY KEY,
+    ->     StudentID INT,
+    ->     CourseID INT,
+    ->     EnrollmentDate DATE,
+    ->     FOREIGN KEY (StudentID) REFERENCES Students(StudentID),
+    ->     FOREIGN KEY (CourseID) REFERENCES Courses(CourseID)
+    -> );
+Query OK, 0 rows affected (0.276 sec)
+
+mysql>
+mysql> INSERT INTO Enrollments (StudentID, CourseID, EnrollmentDate)
+    -> VALUES
+    -> (1,1,'2022-08-01'),
+    -> (2,1,'2022-08-01'),
+    -> (3,1,'2022-08-02'),
+    -> (4,1,'2022-08-02'),
+    -> (7,1,'2023-08-01'),
+    -> (8,1,'2023-08-01'),
+    -> (9,1,'2023-08-02'),
+    -> (10,1,'2023-08-02'),
+    -> (11,1,'2023-08-03'),
+    -> (12,1,'2023-08-03'),
+    -> (13,1,'2024-08-01'),
+    -> (14,1,'2024-08-01'),
+    -> (17,1,'2024-08-03'),
+    -> (18,1,'2024-08-03'),
+    -> (19,1,'2024-08-04'),
+    -> (7,3,'2023-08-05'),
+    -> (8,4,'2023-08-06'),
+    -> (9,5,'2023-08-07'),
+    -> (10,6,'2023-08-08'),
+    -> (11,7,'2023-08-09'),
+    -> (12,8,'2023-08-10'),
+    -> (15,11,'2024-08-07'),
+    -> (16,12,'2024-08-08'),
+    -> (17,13,'2024-08-09'),
+    -> (18,14,'2024-08-10'),
+    -> (19,15,'2024-08-11'),
+    -> (20,16,'2024-08-12');
+Query OK, 27 rows affected (0.053 sec)
+Records: 27  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> -- 1.
+Query OK, 0 rows affected (0.003 sec)
+
+mysql>
+mysql> SELECT * FROM Students;
++-----------+------------+------------+----------------------+------------+----------------+
+| StudentID | FirstName  | LastName   | Email                | BirthDate  | EnrollmentDate |
++-----------+------------+------------+----------------------+------------+----------------+
+|         1 | Virendra   | Nakum      | virendra@gmail.com   | 2004-05-12 | 2022-07-01     |
+|         2 | Bhavya     | Sahetya    | bhavya@gmail.com     | 2003-11-23 | 2022-07-01     |
+|         3 | Dev        | Thakkar    | dev@gmail.com        | 2004-02-08 | 2022-07-02     |
+|         4 | Indrajit   | Jadeda     | indrajit@gmail.com   | 2003-09-15 | 2022-07-02     |
+|         5 | Alice      | Nakum      | alice@gmail.com      | 2004-01-30 | 2022-07-03     |
+|         6 | Anjli      | Mehta      | anjli@gmail.com      | 2003-06-18 | 2022-07-03     |
+|         7 | Ketal      | Visvakarma | ketal@gmail.com      | 2004-08-04 | 2023-07-01     |
+|         8 | Visvakarma | Gosie      | visvakarma@gmail.com | 2004-03-27 | 2023-07-01     |
+|         9 | Gaurav     | Visvkarma  | gaurav@gmail.com     | 2003-12-09 | 2023-07-02     |
+|        10 | Vatsal     | Solanki    | vatsal@gmail.com     | 2004-07-21 | 2023-07-02     |
+|        11 | Harsh      | Patel      | harsh@gmail.com      | 2005-01-14 | 2023-07-03     |
+|        12 | Nisha      | Shah       | nisha@gmail.com      | 2004-10-05 | 2023-07-03     |
+|        13 | Jay        | Trivedi    | jay@gmail.com        | 2005-04-19 | 2024-07-01     |
+|        14 | Komal      | Desai      | komal@gmail.com      | 2005-02-11 | 2024-07-01     |
+|        15 | Rutvik     | Joshi      | rutvik@gmail.com     | 2004-12-30 | 2024-07-02     |
+|        16 | Mansi      | Parmar     | mansi@gmail.com      | 2005-06-25 | 2024-07-02     |
+|        17 | Yash       | Modi       | yash@gmail.com       | 2005-09-02 | 2024-07-03     |
+|        18 | Krupa      | Vyas       | krupa@gmail.com      | 2005-03-16 | 2024-07-03     |
+|        19 | Tejas      | Rana       | tejas@gmail.com      | 2005-11-08 | 2024-07-04     |
+|        20 | Shruti     | Bhatt      | shruti@gmail.com     | 2005-08-22 | 2024-07-04     |
++-----------+------------+------------+----------------------+------------+----------------+
+20 rows in set (0.003 sec)
+
+mysql> SELECT * FROM Departments;
++--------------+------------------+
+| DepartmentID | DepartmentName   |
++--------------+------------------+
+|            1 | Computer Science |
+|            2 | Electronics      |
+|            3 | Mechanical       |
+|            4 | Commerce         |
+|            5 | Mathematics      |
++--------------+------------------+
+5 rows in set (0.003 sec)
+
+mysql> SELECT * FROM Courses;
++----------+---------------------------+--------------+---------+
+| CourseID | CourseName                | DepartmentID | Credits |
++----------+---------------------------+--------------+---------+
+|        1 | Introduction to SQL       |            1 |       4 |
+|        2 | Data Structures           |            1 |       4 |
+|        3 | Advanced Database Systems |            1 |       4 |
+|        4 | Distributed Systems       |            1 |       4 |
+|        5 | Machine Learning          |            1 |       4 |
+|        6 | Compiler Design           |            1 |       4 |
+|        7 | Cryptography and Security |            1 |       3 |
+|        8 | Cloud Computing           |            1 |       3 |
+|        9 | VLSI Design               |            2 |       4 |
+|       10 | Embedded Systems          |            2 |       4 |
+|       11 | Digital Signal Processing |            2 |       4 |
+|       12 | Control Systems           |            2 |       3 |
+|       13 | Fluid Dynamics            |            3 |       4 |
+|       14 | Robotics and Automation   |            3 |       4 |
+|       15 | Heat Transfer             |            3 |       3 |
+|       16 | Financial Accounting      |            4 |       4 |
+|       17 | Business Economics        |            4 |       3 |
+|       18 | Real Analysis             |            5 |       4 |
+|       19 | Numerical Methods         |            5 |       3 |
+|       20 | Stochastic Processes      |            5 |       4 |
++----------+---------------------------+--------------+---------+
+20 rows in set (0.003 sec)
+
+mysql> SELECT * FROM Instructors;
++--------------+------------+------------+------------------------+--------------+----------+
+| InstructorID | FirstName  | LastName   | Email                  | DepartmentID | Salary   |
++--------------+------------+------------+------------------------+--------------+----------+
+|            1 | Virendra   | Nakum      | virendra.i@gmail.com   |            1 | 75000.00 |
+|            2 | Bhavya     | Sahetya    | bhavya.i@gmail.com     |            1 | 82000.00 |
+|            3 | Dev        | Thakkar    | dev.i@gmail.com        |            1 | 90000.00 |
+|            4 | Indrajit   | Jadeda     | indrajit.i@gmail.com   |            1 | 78000.00 |
+|            5 | Alice      | Nakum      | alice.i@gmail.com      |            2 | 70000.00 |
+|            6 | Anjli      | Mehta      | anjli.i@gmail.com      |            2 | 72000.00 |
+|            7 | Ketal      | Visvakarma | ketal.i@gmail.com      |            2 | 68000.00 |
+|            8 | Visvakarma | Gosie      | visvakarma.i@gmail.com |            2 | 71000.00 |
+|            9 | Gaurav     | Visvkarma  | gaurav.i@gmail.com     |            3 | 65000.00 |
+|           10 | Vatsal     | Solanki    | vatsal.i@gmail.com     |            3 | 69000.00 |
+|           11 | Harsh      | Patel      | harsh.i@gmail.com      |            3 | 66000.00 |
+|           12 | Nisha      | Shah       | nisha.i@gmail.com      |            3 | 67000.00 |
+|           13 | Jay        | Trivedi    | jay.i@gmail.com        |            4 | 62000.00 |
+|           14 | Komal      | Desai      | komal.i@gmail.com      |            4 | 64000.00 |
+|           15 | Rutvik     | Joshi      | rutvik.i@gmail.com     |            4 | 63000.00 |
+|           16 | Mansi      | Parmar     | mansi.i@gmail.com      |            4 | 61000.00 |
+|           17 | Yash       | Modi       | yash.i@gmail.com       |            5 | 73000.00 |
+|           18 | Krupa      | Vyas       | krupa.i@gmail.com      |            5 | 75000.00 |
+|           19 | Tejas      | Rana       | tejas.i@gmail.com      |            5 | 70000.00 |
+|           20 | Shruti     | Bhatt      | shruti.i@gmail.com     |            5 | 72000.00 |
++--------------+------------+------------+------------------------+--------------+----------+
+20 rows in set (0.003 sec)
+
+mysql> SELECT * FROM Enrollments;
++--------------+-----------+----------+----------------+
+| EnrollmentID | StudentID | CourseID | EnrollmentDate |
++--------------+-----------+----------+----------------+
+|            1 |         1 |        1 | 2022-08-01     |
+|            2 |         2 |        1 | 2022-08-01     |
+|            3 |         3 |        1 | 2022-08-02     |
+|            4 |         4 |        1 | 2022-08-02     |
+|            5 |         7 |        1 | 2023-08-01     |
+|            6 |         8 |        1 | 2023-08-01     |
+|            7 |         9 |        1 | 2023-08-02     |
+|            8 |        10 |        1 | 2023-08-02     |
+|            9 |        11 |        1 | 2023-08-03     |
+|           10 |        12 |        1 | 2023-08-03     |
+|           11 |        13 |        1 | 2024-08-01     |
+|           12 |        14 |        1 | 2024-08-01     |
+|           13 |        17 |        1 | 2024-08-03     |
+|           14 |        18 |        1 | 2024-08-03     |
+|           15 |        19 |        1 | 2024-08-04     |
+|           16 |         7 |        3 | 2023-08-05     |
+|           17 |         8 |        4 | 2023-08-06     |
+|           18 |         9 |        5 | 2023-08-07     |
+|           19 |        10 |        6 | 2023-08-08     |
+|           20 |        11 |        7 | 2023-08-09     |
+|           21 |        12 |        8 | 2023-08-10     |
+|           22 |        15 |       11 | 2024-08-07     |
+|           23 |        16 |       12 | 2024-08-08     |
+|           24 |        17 |       13 | 2024-08-09     |
+|           25 |        18 |       14 | 2024-08-10     |
+|           26 |        19 |       15 | 2024-08-11     |
+|           27 |        20 |       16 | 2024-08-12     |
++--------------+-----------+----------+----------------+
+27 rows in set (0.004 sec)
+
+mysql>
+mysql>
+mysql> UPDATE Students
+    -> SET LastName = 'Updated'
+    -> WHERE StudentID = 21;
+Query OK, 0 rows affected (0.012 sec)
+Rows matched: 0  Changed: 0  Warnings: 0
+
+mysql>
+mysql> UPDATE Departments
+    -> SET DepartmentName = 'Updated Department'
+    -> WHERE DepartmentID = 6;
+Query OK, 0 rows affected (0.003 sec)
+Rows matched: 0  Changed: 0  Warnings: 0
+
+mysql>
+mysql> UPDATE Courses
+    -> SET CourseName = 'Updated Course'
+    -> WHERE CourseID = 21;
+Query OK, 0 rows affected (0.004 sec)
+Rows matched: 0  Changed: 0  Warnings: 0
+
+mysql>
+mysql> UPDATE Instructors
+    -> SET Salary = 55000
+    -> WHERE InstructorID = 21;
+Query OK, 0 rows affected (0.003 sec)
+Rows matched: 0  Changed: 0  Warnings: 0
+
+mysql>
+mysql> UPDATE Enrollments
+    -> SET EnrollmentDate = '2024-08-16'
+    -> WHERE EnrollmentID = 41;
+Query OK, 0 rows affected (0.003 sec)
+Rows matched: 0  Changed: 0  Warnings: 0
+
+mysql>
+mysql>
+mysql> DELETE FROM Enrollments WHERE EnrollmentID = 41;
+Query OK, 0 rows affected (0.006 sec)
+
+mysql> DELETE FROM Instructors WHERE InstructorID = 21;
+Query OK, 0 rows affected (0.002 sec)
+
+mysql> DELETE FROM Courses WHERE CourseID = 21;
+Query OK, 0 rows affected (0.002 sec)
+
+mysql> DELETE FROM Students WHERE StudentID = 21;
+Query OK, 0 rows affected (0.002 sec)
+
+mysql> DELETE FROM Departments WHERE DepartmentID = 6;
+Query OK, 0 rows affected (0.003 sec)
+
+mysql>
+mysql> -- 2.
+Query OK, 0 rows affected (0.002 sec)
+
+mysql>
+mysql> SELECT *
+    -> FROM Students
+    -> WHERE YEAR(EnrollmentDate) > 2022;
++-----------+------------+------------+----------------------+------------+----------------+
+| StudentID | FirstName  | LastName   | Email                | BirthDate  | EnrollmentDate |
++-----------+------------+------------+----------------------+------------+----------------+
+|         7 | Ketal      | Visvakarma | ketal@gmail.com      | 2004-08-04 | 2023-07-01     |
+|         8 | Visvakarma | Gosie      | visvakarma@gmail.com | 2004-03-27 | 2023-07-01     |
+|         9 | Gaurav     | Visvkarma  | gaurav@gmail.com     | 2003-12-09 | 2023-07-02     |
+|        10 | Vatsal     | Solanki    | vatsal@gmail.com     | 2004-07-21 | 2023-07-02     |
+|        11 | Harsh      | Patel      | harsh@gmail.com      | 2005-01-14 | 2023-07-03     |
+|        12 | Nisha      | Shah       | nisha@gmail.com      | 2004-10-05 | 2023-07-03     |
+|        13 | Jay        | Trivedi    | jay@gmail.com        | 2005-04-19 | 2024-07-01     |
+|        14 | Komal      | Desai      | komal@gmail.com      | 2005-02-11 | 2024-07-01     |
+|        15 | Rutvik     | Joshi      | rutvik@gmail.com     | 2004-12-30 | 2024-07-02     |
+|        16 | Mansi      | Parmar     | mansi@gmail.com      | 2005-06-25 | 2024-07-02     |
+|        17 | Yash       | Modi       | yash@gmail.com       | 2005-09-02 | 2024-07-03     |
+|        18 | Krupa      | Vyas       | krupa@gmail.com      | 2005-03-16 | 2024-07-03     |
+|        19 | Tejas      | Rana       | tejas@gmail.com      | 2005-11-08 | 2024-07-04     |
+|        20 | Shruti     | Bhatt      | shruti@gmail.com     | 2005-08-22 | 2024-07-04     |
++-----------+------------+------------+----------------------+------------+----------------+
+14 rows in set (0.008 sec)
+
+mysql>
+mysql> -- 3.
+Query OK, 0 rows affected (0.002 sec)
+
+mysql>
+mysql> SELECT c.CourseID, c.CourseName
+    -> FROM Courses AS c
+    -> JOIN Departments AS d
+    ->     ON c.DepartmentID = d.DepartmentID
+    -> WHERE d.DepartmentName = 'Mathematics'
+    -> LIMIT 5;
++----------+----------------------+
+| CourseID | CourseName           |
++----------+----------------------+
+|       18 | Real Analysis        |
+|       19 | Numerical Methods    |
+|       20 | Stochastic Processes |
++----------+----------------------+
+3 rows in set (0.004 sec)
+
+mysql>
+mysql> -- 4.
+Query OK, 0 rows affected (0.001 sec)
+
+mysql>
+mysql> SELECT
+    ->     c.CourseID,
+    ->     c.CourseName,
+    ->     COUNT(DISTINCT e.StudentID) AS TotalStudents
+    -> FROM Courses AS c
+    -> JOIN Enrollments AS e
+    ->     ON c.CourseID = e.CourseID
+    -> GROUP BY c.CourseID, c.CourseName
+    -> HAVING COUNT(DISTINCT e.StudentID) > 5;
++----------+---------------------+---------------+
+| CourseID | CourseName          | TotalStudents |
++----------+---------------------+---------------+
+|        1 | Introduction to SQL |            15 |
++----------+---------------------+---------------+
+1 row in set (0.029 sec)
+
+mysql>
+mysql> -- 5.
+Query OK, 0 rows affected (0.002 sec)
+
+mysql>
+mysql> SELECT s.StudentID, s.FirstName, s.LastName
+    -> FROM Students AS s
+    -> JOIN Enrollments AS e
+    ->     ON s.StudentID = e.StudentID
+    -> JOIN Courses AS c
+    ->     ON e.CourseID = c.CourseID
+    -> WHERE c.CourseName IN ('Introduction to SQL', 'Data Structures')
+    -> GROUP BY s.StudentID, s.FirstName, s.LastName
+    -> HAVING COUNT(DISTINCT c.CourseName) = 2;
+Empty set (0.006 sec)
+
+mysql>
+mysql> -- 6.
+Query OK, 0 rows affected (0.002 sec)
+
+mysql>
+mysql> SELECT DISTINCT
+    ->     s.StudentID,
+    ->     s.FirstName,
+    ->     s.LastName
+    -> FROM Students AS s
+    -> JOIN Enrollments AS e
+    ->     ON s.StudentID = e.StudentID
+    -> JOIN Courses AS c
+    ->     ON e.CourseID = c.CourseID
+    -> WHERE c.CourseName IN ('Introduction to SQL', 'Data Structures');
++-----------+------------+------------+
+| StudentID | FirstName  | LastName   |
++-----------+------------+------------+
+|         1 | Virendra   | Nakum      |
+|         2 | Bhavya     | Sahetya    |
+|         3 | Dev        | Thakkar    |
+|         4 | Indrajit   | Jadeda     |
+|         7 | Ketal      | Visvakarma |
+|         8 | Visvakarma | Gosie      |
+|         9 | Gaurav     | Visvkarma  |
+|        10 | Vatsal     | Solanki    |
+|        11 | Harsh      | Patel      |
+|        12 | Nisha      | Shah       |
+|        13 | Jay        | Trivedi    |
+|        14 | Komal      | Desai      |
+|        17 | Yash       | Modi       |
+|        18 | Krupa      | Vyas       |
+|        19 | Tejas      | Rana       |
++-----------+------------+------------+
+15 rows in set (0.012 sec)
+
+mysql>
+mysql> -- 7.
+Query OK, 0 rows affected (0.002 sec)
+
+mysql>
+mysql> SELECT AVG(Credits) AS AverageCredits
+    -> FROM Courses;
++----------------+
+| AverageCredits |
++----------------+
+|         3.7000 |
++----------------+
+1 row in set (0.008 sec)
+
+mysql>
+mysql> -- 8.
+Query OK, 0 rows affected (0.002 sec)
+
+mysql>
+mysql> SELECT MAX(i.Salary) AS MaximumSalary
+    -> FROM Instructors AS i
+    -> JOIN Departments AS d
+    ->     ON i.DepartmentID = d.DepartmentID
+    -> WHERE d.DepartmentName = 'Computer Science';
++---------------+
+| MaximumSalary |
++---------------+
+|      90000.00 |
++---------------+
+1 row in set (0.003 sec)
+
+mysql>
+mysql> -- 9.
+Query OK, 0 rows affected (0.002 sec)
+
+mysql>
+mysql> SELECT
+    ->     d.DepartmentID,
+    ->     d.DepartmentName,
+    ->     COUNT(DISTINCT e.StudentID) AS TotalStudents
+    -> FROM Departments AS d
+    -> LEFT JOIN Courses AS c
+    ->     ON d.DepartmentID = c.DepartmentID
+    -> LEFT JOIN Enrollments AS e
+    ->     ON c.CourseID = e.CourseID
+    -> GROUP BY d.DepartmentID, d.DepartmentName;
++--------------+------------------+---------------+
+| DepartmentID | DepartmentName   | TotalStudents |
++--------------+------------------+---------------+
+|            1 | Computer Science |            15 |
+|            2 | Electronics      |             2 |
+|            3 | Mechanical       |             3 |
+|            4 | Commerce         |             1 |
+|            5 | Mathematics      |             0 |
++--------------+------------------+---------------+
+5 rows in set (0.009 sec)
+
+mysql>
+mysql> -- 10.
+Query OK, 0 rows affected (0.002 sec)
+
+mysql>
+mysql> SELECT
+    ->     s.StudentID,
+    ->     s.FirstName,
+    ->     s.LastName,
+    ->     c.CourseName
+    -> FROM Students AS s
+    -> INNER JOIN Enrollments AS e
+    ->     ON s.StudentID = e.StudentID
+    -> INNER JOIN Courses AS c
+    ->     ON e.CourseID = c.CourseID;
++-----------+------------+------------+---------------------------+
+| StudentID | FirstName  | LastName   | CourseName                |
++-----------+------------+------------+---------------------------+
+|         1 | Virendra   | Nakum      | Introduction to SQL       |
+|         2 | Bhavya     | Sahetya    | Introduction to SQL       |
+|         3 | Dev        | Thakkar    | Introduction to SQL       |
+|         4 | Indrajit   | Jadeda     | Introduction to SQL       |
+|         7 | Ketal      | Visvakarma | Introduction to SQL       |
+|         7 | Ketal      | Visvakarma | Advanced Database Systems |
+|         8 | Visvakarma | Gosie      | Introduction to SQL       |
+|         8 | Visvakarma | Gosie      | Distributed Systems       |
+|         9 | Gaurav     | Visvkarma  | Introduction to SQL       |
+|         9 | Gaurav     | Visvkarma  | Machine Learning          |
+|        10 | Vatsal     | Solanki    | Introduction to SQL       |
+|        10 | Vatsal     | Solanki    | Compiler Design           |
+|        11 | Harsh      | Patel      | Introduction to SQL       |
+|        11 | Harsh      | Patel      | Cryptography and Security |
+|        12 | Nisha      | Shah       | Introduction to SQL       |
+|        12 | Nisha      | Shah       | Cloud Computing           |
+|        13 | Jay        | Trivedi    | Introduction to SQL       |
+|        14 | Komal      | Desai      | Introduction to SQL       |
+|        15 | Rutvik     | Joshi      | Digital Signal Processing |
+|        16 | Mansi      | Parmar     | Control Systems           |
+|        17 | Yash       | Modi       | Introduction to SQL       |
+|        17 | Yash       | Modi       | Fluid Dynamics            |
+|        18 | Krupa      | Vyas       | Introduction to SQL       |
+|        18 | Krupa      | Vyas       | Robotics and Automation   |
+|        19 | Tejas      | Rana       | Introduction to SQL       |
+|        19 | Tejas      | Rana       | Heat Transfer             |
+|        20 | Shruti     | Bhatt      | Financial Accounting      |
++-----------+------------+------------+---------------------------+
+27 rows in set (0.004 sec)
+
+mysql>
+mysql> -- 11.
+Query OK, 0 rows affected (0.002 sec)
+
+mysql>
+mysql>
+mysql> SELECT
+    ->     s.StudentID,
+    ->     s.FirstName,
+    ->     s.LastName,
+    ->     c.CourseName
+    -> FROM Students AS s
+    -> LEFT JOIN Enrollments AS e
+    ->     ON s.StudentID = e.StudentID
+    -> LEFT JOIN Courses AS c
+    ->     ON e.CourseID = c.CourseID;
++-----------+------------+------------+---------------------------+
+| StudentID | FirstName  | LastName   | CourseName                |
++-----------+------------+------------+---------------------------+
+|         1 | Virendra   | Nakum      | Introduction to SQL       |
+|         2 | Bhavya     | Sahetya    | Introduction to SQL       |
+|         3 | Dev        | Thakkar    | Introduction to SQL       |
+|         4 | Indrajit   | Jadeda     | Introduction to SQL       |
+|         5 | Alice      | Nakum      | NULL                      |
+|         6 | Anjli      | Mehta      | NULL                      |
+|         7 | Ketal      | Visvakarma | Introduction to SQL       |
+|         7 | Ketal      | Visvakarma | Advanced Database Systems |
+|         8 | Visvakarma | Gosie      | Introduction to SQL       |
+|         8 | Visvakarma | Gosie      | Distributed Systems       |
+|         9 | Gaurav     | Visvkarma  | Introduction to SQL       |
+|         9 | Gaurav     | Visvkarma  | Machine Learning          |
+|        10 | Vatsal     | Solanki    | Introduction to SQL       |
+|        10 | Vatsal     | Solanki    | Compiler Design           |
+|        11 | Harsh      | Patel      | Introduction to SQL       |
+|        11 | Harsh      | Patel      | Cryptography and Security |
+|        12 | Nisha      | Shah       | Introduction to SQL       |
+|        12 | Nisha      | Shah       | Cloud Computing           |
+|        13 | Jay        | Trivedi    | Introduction to SQL       |
+|        14 | Komal      | Desai      | Introduction to SQL       |
+|        15 | Rutvik     | Joshi      | Digital Signal Processing |
+|        16 | Mansi      | Parmar     | Control Systems           |
+|        17 | Yash       | Modi       | Introduction to SQL       |
+|        17 | Yash       | Modi       | Fluid Dynamics            |
+|        18 | Krupa      | Vyas       | Introduction to SQL       |
+|        18 | Krupa      | Vyas       | Robotics and Automation   |
+|        19 | Tejas      | Rana       | Introduction to SQL       |
+|        19 | Tejas      | Rana       | Heat Transfer             |
+|        20 | Shruti     | Bhatt      | Financial Accounting      |
++-----------+------------+------------+---------------------------+
+29 rows in set (0.005 sec)
+
+mysql>
+mysql> -- 12.
+Query OK, 0 rows affected (0.002 sec)
+
+mysql>
+mysql> SELECT DISTINCT
+    ->     s.StudentID,
+    ->     s.FirstName,
+    ->     s.LastName,
+    ->     s.Email
+    -> FROM Students AS s
+    -> JOIN Enrollments AS e
+    ->     ON s.StudentID = e.StudentID
+    -> WHERE e.CourseID IN (
+    ->     SELECT CourseID
+    ->     FROM Enrollments
+    ->     GROUP BY CourseID
+    ->     HAVING COUNT(DISTINCT StudentID) > 10
+    -> );
++-----------+------------+------------+----------------------+
+| StudentID | FirstName  | LastName   | Email                |
++-----------+------------+------------+----------------------+
+|         1 | Virendra   | Nakum      | virendra@gmail.com   |
+|         2 | Bhavya     | Sahetya    | bhavya@gmail.com     |
+|         3 | Dev        | Thakkar    | dev@gmail.com        |
+|         4 | Indrajit   | Jadeda     | indrajit@gmail.com   |
+|         7 | Ketal      | Visvakarma | ketal@gmail.com      |
+|         8 | Visvakarma | Gosie      | visvakarma@gmail.com |
+|         9 | Gaurav     | Visvkarma  | gaurav@gmail.com     |
+|        10 | Vatsal     | Solanki    | vatsal@gmail.com     |
+|        11 | Harsh      | Patel      | harsh@gmail.com      |
+|        12 | Nisha      | Shah       | nisha@gmail.com      |
+|        13 | Jay        | Trivedi    | jay@gmail.com        |
+|        14 | Komal      | Desai      | komal@gmail.com      |
+|        17 | Yash       | Modi       | yash@gmail.com       |
+|        18 | Krupa      | Vyas       | krupa@gmail.com      |
+|        19 | Tejas      | Rana       | tejas@gmail.com      |
++-----------+------------+------------+----------------------+
+15 rows in set (0.015 sec)
+
+mysql>
+mysql> -- 13.
+Query OK, 0 rows affected (0.002 sec)
+
+mysql>
+mysql> SELECT
+    ->     StudentID,
+    ->     FirstName,
+    ->     LastName,
+    ->     YEAR(EnrollmentDate) AS EnrollmentYear
+    -> FROM Students;
++-----------+------------+------------+----------------+
+| StudentID | FirstName  | LastName   | EnrollmentYear |
++-----------+------------+------------+----------------+
+|         1 | Virendra   | Nakum      |           2022 |
+|         2 | Bhavya     | Sahetya    |           2022 |
+|         3 | Dev        | Thakkar    |           2022 |
+|         4 | Indrajit   | Jadeda     |           2022 |
+|         5 | Alice      | Nakum      |           2022 |
+|         6 | Anjli      | Mehta      |           2022 |
+|         7 | Ketal      | Visvakarma |           2023 |
+|         8 | Visvakarma | Gosie      |           2023 |
+|         9 | Gaurav     | Visvkarma  |           2023 |
+|        10 | Vatsal     | Solanki    |           2023 |
+|        11 | Harsh      | Patel      |           2023 |
+|        12 | Nisha      | Shah       |           2023 |
+|        13 | Jay        | Trivedi    |           2024 |
+|        14 | Komal      | Desai      |           2024 |
+|        15 | Rutvik     | Joshi      |           2024 |
+|        16 | Mansi      | Parmar     |           2024 |
+|        17 | Yash       | Modi       |           2024 |
+|        18 | Krupa      | Vyas       |           2024 |
+|        19 | Tejas      | Rana       |           2024 |
+|        20 | Shruti     | Bhatt      |           2024 |
++-----------+------------+------------+----------------+
+20 rows in set (0.003 sec)
+
+mysql>
+mysql> -- 14.
+Query OK, 0 rows affected (0.002 sec)
+
+mysql>
+mysql> SELECT
+    ->     InstructorID,
+    ->     CONCAT(FirstName, ' ', LastName) AS InstructorFullName
+    -> FROM Instructors;
++--------------+--------------------+
+| InstructorID | InstructorFullName |
++--------------+--------------------+
+|            1 | Virendra Nakum     |
+|            2 | Bhavya Sahetya     |
+|            3 | Dev Thakkar        |
+|            4 | Indrajit Jadeda    |
+|            5 | Alice Nakum        |
+|            6 | Anjli Mehta        |
+|            7 | Ketal Visvakarma   |
+|            8 | Visvakarma Gosie   |
+|            9 | Gaurav Visvkarma   |
+|           10 | Vatsal Solanki     |
+|           11 | Harsh Patel        |
+|           12 | Nisha Shah         |
+|           13 | Jay Trivedi        |
+|           14 | Komal Desai        |
+|           15 | Rutvik Joshi       |
+|           16 | Mansi Parmar       |
+|           17 | Yash Modi          |
+|           18 | Krupa Vyas         |
+|           19 | Tejas Rana         |
+|           20 | Shruti Bhatt       |
++--------------+--------------------+
+20 rows in set (0.003 sec)
+
+mysql>
+mysql> -- 15.
+Query OK, 0 rows affected (0.002 sec)
+
+mysql>
+mysql> SELECT
+    ->     EnrollmentDate,
+    ->     COUNT(StudentID) AS DailyStudents,
+    ->     SUM(COUNT(StudentID)) OVER (
+    ->         ORDER BY EnrollmentDate
+    ->     ) AS RunningTotal
+    -> FROM Enrollments
+    -> GROUP BY EnrollmentDate
+    -> ORDER BY EnrollmentDate;
++----------------+---------------+--------------+
+| EnrollmentDate | DailyStudents | RunningTotal |
++----------------+---------------+--------------+
+| 2022-08-01     |             2 |            2 |
+| 2022-08-02     |             2 |            4 |
+| 2023-08-01     |             2 |            6 |
+| 2023-08-02     |             2 |            8 |
+| 2023-08-03     |             2 |           10 |
+| 2023-08-05     |             1 |           11 |
+| 2023-08-06     |             1 |           12 |
+| 2023-08-07     |             1 |           13 |
+| 2023-08-08     |             1 |           14 |
+| 2023-08-09     |             1 |           15 |
+| 2023-08-10     |             1 |           16 |
+| 2024-08-01     |             2 |           18 |
+| 2024-08-03     |             2 |           20 |
+| 2024-08-04     |             1 |           21 |
+| 2024-08-07     |             1 |           22 |
+| 2024-08-08     |             1 |           23 |
+| 2024-08-09     |             1 |           24 |
+| 2024-08-10     |             1 |           25 |
+| 2024-08-11     |             1 |           26 |
+| 2024-08-12     |             1 |           27 |
++----------------+---------------+--------------+
+20 rows in set (0.026 sec)
+
+mysql>
+mysql> -- 16.
+Query OK, 0 rows affected (0.002 sec)
+
+mysql>
+mysql> SELECT
+    ->     StudentID,
+    ->     FirstName,
+    ->     LastName,
+    ->     EnrollmentDate,
+    ->     CASE
+    ->         WHEN EnrollmentDate < DATE_SUB(CURDATE(), INTERVAL 4 YEAR)
+    ->             THEN 'Senior'
+    ->         ELSE 'Junior'
+    ->     END AS StudentStatus
+    -> FROM Students;
++-----------+------------+------------+----------------+---------------+
+| StudentID | FirstName  | LastName   | EnrollmentDate | StudentStatus |
++-----------+------------+------------+----------------+---------------+
+|         1 | Virendra   | Nakum      | 2022-07-01     | Senior        |
+|         2 | Bhavya     | Sahetya    | 2022-07-01     | Senior        |
+|         3 | Dev        | Thakkar    | 2022-07-02     | Senior        |
+|         4 | Indrajit   | Jadeda     | 2022-07-02     | Senior        |
+|         5 | Alice      | Nakum      | 2022-07-03     | Senior        |
+|         6 | Anjli      | Mehta      | 2022-07-03     | Senior        |
+|         7 | Ketal      | Visvakarma | 2023-07-01     | Junior        |
+|         8 | Visvakarma | Gosie      | 2023-07-01     | Junior        |
+|         9 | Gaurav     | Visvkarma  | 2023-07-02     | Junior        |
+|        10 | Vatsal     | Solanki    | 2023-07-02     | Junior        |
+|        11 | Harsh      | Patel      | 2023-07-03     | Junior        |
+|        12 | Nisha      | Shah       | 2023-07-03     | Junior        |
+|        13 | Jay        | Trivedi    | 2024-07-01     | Junior        |
+|        14 | Komal      | Desai      | 2024-07-01     | Junior        |
+|        15 | Rutvik     | Joshi      | 2024-07-02     | Junior        |
+|        16 | Mansi      | Parmar     | 2024-07-02     | Junior        |
+|        17 | Yash       | Modi       | 2024-07-03     | Junior        |
+|        18 | Krupa      | Vyas       | 2024-07-03     | Junior        |
+|        19 | Tejas      | Rana       | 2024-07-04     | Junior        |
+|        20 | Shruti     | Bhatt      | 2024-07-04     | Junior        |
++-----------+------------+------------+----------------+---------------+
+20 rows in set (0.027 sec)
+
+mysql>
