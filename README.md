@@ -1,141 +1,139 @@
-Student Management System – SQL Project
-📌 Project Overview
+# 🎓 Student Course Management System
+### A beginner-friendly MySQL project for managing students, courses, departments, instructors, and enrollments.
 
-This project is a Student Management System developed using MySQL. It manages student records, departments, courses, instructors, and student enrollments.
+---
 
-The project demonstrates fundamental and advanced SQL concepts, including database creation, table creation, data insertion, updating, deletion, joins, aggregate functions, subqueries, and window functions.
+## 📖 Project Overview
+This project creates a small relational database for an educational institute.
+It stores information about students, academic departments, courses, instructors, and course enrollments.
+The project is intended for beginners learning SQL through practical examples.
+Primary and foreign keys connect records across the five tables.
+Sample data is included so the queries can be run and explored right away.
+The database created by the script is named `final`.
 
-🛠️ Technologies Used
-Database: MySQL
-Language: SQL
-Concepts: DDL, DML, DQL, Joins, Subqueries, Aggregate Functions, Window Functions
-🗄️ Database Structure
+---
 
-Database Name: final
+## 🧩 Projects Included
+**Student Course Management Database** — creates the database, tables, and sample records.
+**Assignment Queries** — demonstrates the SQL tasks listed below:
+- 🛠️ CRUD operations (Create, Read, Update, Delete)
+- 📅 Students who enrolled after 2022
+- ➗ Up to five Mathematics courses
+- 👥 Courses with more than five enrolled students
+- 🤝 Students enrolled in both Introduction to SQL and Data Structures
+- 🔎 Students enrolled in either of those courses
+- 📊 Average credits across all courses
+- 💰 Highest instructor salary in Computer Science
+- 🏫 Student counts by department
+- 🔗 INNER JOIN: students and their courses
+- 📋 LEFT JOIN: all students and any course details
+- 🧩 Subquery: students in courses with more than ten students
+- 🗓️ Extract the enrollment year
+- ✍️ Combine instructor first and last names
+- 📈 Running total of enrollments by date
+- 🏅 Senior or Junior labels based on enrollment date
 
-The database contains five tables:
+---
 
-1. Students
+## 🛠️ Technologies Used
+- **MySQL** — database server that stores the project data.
+- **SQL** — language used to create tables and query the data.
+- **MySQL Workbench** — graphical tool for running scripts and viewing results.
+- **MySQL Command Line Client** — optional text-based way to run the script.
+MySQL 8.0 or later is recommended because the running-total query uses a window function.
 
-Stores student information.
+---
 
-StudentID (Primary Key)
-FirstName
-LastName
-Email (Unique)
-BirthDate
-EnrollmentDate
-2. Departments
+## 📦 Installation & Requirements
+Before starting, install MySQL Server and either MySQL Workbench or the command-line client.
+You need permission to create a database on your MySQL server.
+Save the SQL script locally as `final.sql`.
+Use MySQL 8.0 or later for all examples in the script.
+You can install MySQL using the method recommended by your instructor or download it from the official MySQL website.
 
-Stores department information.
+> ⚠️ The setup begins with `DROP DATABASE IF EXISTS final;`. Running it deletes and recreates the `final` database. Back up important data first.
 
-DepartmentID (Primary Key)
-DepartmentName
-3. Courses
+---
 
-Stores available courses.
+## ▶️ How to Run the Project
+### With MySQL Workbench
+- Open Workbench and connect to your MySQL server.
+- Open `final.sql`.
+- Review the database reset command at the top of the file.
+- Run the script and check the output panel for errors.
+- Run assignment queries individually to study their results.
+### With the MySQL Command Line
+- Connect to your MySQL server using your account.
+- Open or paste in the contents of `final.sql`.
+- Execute the statements from the beginning, in order.
+- Use `USE final;` to select the database again if needed.
+### Beginner workflow
+- Run the setup and table creation statements first.
+- Run the insert statements to add the sample data.
+- Confirm the records with `SELECT * FROM Students;`.
+- Try one assignment query at a time.
+- Change a filter value and rerun the query to see what changes.
 
-CourseID (Primary Key)
-CourseName
-DepartmentID (Foreign Key)
-Credits
-4. Instructors
+---
 
-Stores instructor information.
+## 🗃️ Project Structure 
+```text 
+├── main.sql       
+├── output.txt      
+└── README.md       
+```
+The SQL script was supplied as pasted text, not as a separate `.sql` file, when this README was written.
+Save the complete script as **`final.sql`** to match this structure.
+Keep both files in the same project folder.
+If your instructor requires another filename, change this section to match your submitted file.
 
-InstructorID (Primary Key)
-FirstName
-LastName
-Email (Unique)
-DepartmentID (Foreign Key)
-Salary
-5. Enrollments
+---
 
-Stores student course enrollment information.
+## ✨ Key Features
+- Five related tables: `Students`, `Departments`, `Courses`, `Instructors`, and `Enrollments`.
+- Primary keys identify records; foreign keys connect related data.
+- Sample courses include “Introduction to SQL” and “Data Structures.”
+- Sample enrollments let the `> 5` and `> 10` student-count queries return results.
+- CRUD examples demonstrate adding, viewing, changing, and removing records.
+- Query examples use `SELECT`, `WHERE`, `JOIN`, `GROUP BY`, `HAVING`, and `LIMIT`.
+- Aggregate examples use `COUNT`, `AVG`, and `MAX`.
+- Other examples use a subquery, `CONCAT`, `YEAR`, `CASE`, and a window function.
+- Temporary CRUD records are removed after the examples.
 
-EnrollmentID (Primary Key)
-StudentID (Foreign Key)
-CourseID (Foreign Key)
-EnrollmentDate
-🔗 Database Relationships
-One department can have multiple courses.
-One department can have multiple instructors.
-One student can enroll in multiple courses.
-One course can have multiple students.
-Students and courses have a many-to-many relationship through the Enrollments table.
-📊 Project Data
-Table	Records
-Students	20
-Departments	5
-Courses	20
-Instructors	20
-Enrollments	27
-🚀 SQL Operations Performed
-1. Basic Database Operations
-Display all records from all five tables.
-Update student information.
-Update department details.
-Update course information.
-Update instructor salary.
-Update enrollment dates.
-Delete records from tables.
-2. Filtering Data
-Retrieve students enrolled after 2022.
-Filter records using WHERE conditions.
-3. Joins
-INNER JOIN
-LEFT JOIN
-Multiple table JOIN operations.
-4. Aggregate Functions
-AVG() – Calculate average course credits.
-MAX() – Find maximum instructor salary.
-COUNT() – Count enrolled students.
-SUM() – Calculate running enrollment totals.
-5. Grouping and Conditions
-GROUP BY
-HAVING
-DISTINCT
-LIMIT
-6. Subqueries
-Find students enrolled in courses having more than 10 students.
-7. Date Functions
-YEAR()
-CURDATE()
-DATE_SUB()
-8. String Functions
-CONCAT() – Combine instructor first and last names.
-9. Window Functions
-SUM() OVER() – Calculate running total of daily enrollments.
-10. Conditional Statements
-CASE WHEN – Classify students as Senior or Junior based on enrollment date.
-📁 Project Files
-text
-Student-Management-System/
-│
-├── README.md
-│
-└── Student_Management_System.sql
+---
 
-⚙️ How to Run the Project
-Install MySQL Server or MySQL Workbench.
-Open MySQL Workbench.
-Create a new SQL query tab.
-Copy and paste the SQL project code.
-Execute the complete SQL script.
-The database named final will be created automatically.
-Run the SELECT queries to view the results.
-🎯 Learning Objectives
+## 🎯 Learning Outcomes
+By working through the project, a beginner can practice how to:
+- Explain databases, tables, rows, and columns.
+- Create a database and tables with primary keys.
+- Connect tables using foreign keys.
+- Add, read, update, and delete records.
+- Filter records with `WHERE`.
+- Join tables using `INNER JOIN` and `LEFT JOIN`.
+- Count records and calculate averages and maximums.
+- Group data using `GROUP BY` and filter groups with `HAVING`.
+- Write a subquery to find matching records.
+- Extract years from dates and combine text fields.
+- Use `CASE` to label records based on a condition.
+- Calculate a running total with a window function.
 
-Through this project, I practiced:
+---
 
-Creating and managing relational databases.
-Designing tables with primary and foreign keys.
-Inserting, updating, and deleting records.
-Retrieving data using SQL queries.
-Working with different types of JOINs.
-Using aggregate and string functions.
-Writing nested queries and subqueries.
-Applying window functions.
-Working with date and conditional functions.
-👨‍💻 Author
-***INDRAJIT SINH ***
+## ℹ️ Useful Project Information
+- **Database:** `final`.
+- **Course IDs:** assigned automatically by MySQL. Check IDs before filtering:
+```sql
+SELECT CourseID, CourseName
+FROM Courses;
+```
+- **Enrollment:** each row links one student to one course. A student can have several enrollment rows.
+- **Empty results:** may mean the ID does not exist or the data does not meet the query condition.
+- **Table spelling:** use `Courses` (plural), as defined in the script.
+- Run the setup and sample-data statements before the assignment queries.
+- Read each assignment question and follow your instructor’s required output format.
+
+---
+
+## 👤 Author 
+
+- **INDRAJIT SINH** 
